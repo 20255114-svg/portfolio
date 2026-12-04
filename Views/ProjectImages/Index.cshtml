@@ -1,0 +1,49 @@
+@model List<ProjectImage>
+@inject StorageService Storage
+@{
+    ViewData["Title"] = "Manage files";
+    var empty = new EmptyStateModel("No files yet", "Files and links you attach to projects are listed here.", Url.Action("Create"), "Add a file");
+}
+<div class="page-head">
+    <div>
+        <h1>Manage files</h1>
+        <p class="muted">Every image, video, document and GitHub link attached to a project.</p>
+    </div>
+    <a class="btn" asp-action="Create">Add file</a>
+</div>
+@if (Model.Count == 0)
+{
+    <partial name="_Empty" model="empty" />
+}
+else
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>Preview</th><th>File</th><th>Project</th><th>Type</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (f.Kind == "image")
+                            {
+                                <span class="media mini"><img src="@Storage.PublicUrl(f.ImagePath)" alt="" loading="lazy" /></span>
+                            }
+                            else
+                            {
+                                <span class="ft ft-@f.Kind">@MediaHelper.Badge(f.Kind)</span>
+                            }
+                        </td>
+                        <td class="cell-wrap">@f.DisplayName</td>
+                        <td><a asp-controller="Projects" asp-action="Details" asp-route-id="@f.ProjectId">@f.CourseCode - @f.ProjectTitle</a></td>
+                        <td>@MediaHelper.KindLabel(f.Kind)</td>
+                        <td class="cell-actions">
+                            <a class="btn btn-sm btn-ghost" asp-action="Edit" asp-route-id="@f.ProjectImageId">Edit</a>
+                            <a class="btn btn-sm btn-danger-ghost" asp-action="Delete" asp-route-id="@f.ProjectImageId">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

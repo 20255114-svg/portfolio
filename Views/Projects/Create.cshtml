@@ -1,0 +1,12 @@
+@model ProjectForm
+@{ ViewData["Title"] = "Add project"; }
+<div class="form-card form-wide">
+    <h1>Add project</h1>
+    <form asp-action="Create" method="post" enctype="multipart/form-data" data-upload>
+        <partial name="_Fields" model="Model" />
+        <div class="form-actions">
+            <button class="btn" type="submit">Save project</button>
+            <a class="btn btn-ghost" asp-controller="Projects" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

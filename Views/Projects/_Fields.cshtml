@@ -1,0 +1,44 @@
+@model ProjectForm
+<div asp-validation-summary="All" class="alert alert-error"></div>
+
+<div class="field">
+    <label asp-for="CourseId"></label>
+    <select asp-for="CourseId" asp-items="@((IEnumerable<SelectListItem>)ViewBag.Courses)" class="input" required>
+        <option value="0">Choose a course...</option>
+    </select>
+    <span asp-validation-for="CourseId" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="Title"></label>
+    <input asp-for="Title" class="input" maxlength="200" required placeholder="e.g. Student records system" />
+    <span asp-validation-for="Title" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="Description"></label>
+    <textarea asp-for="Description" class="input" rows="6" maxlength="5000" placeholder="What did you build? Add tags like #csharp #postgres"></textarea>
+    <span asp-validation-for="Description" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="YoutubeUrl"></label>
+    <input asp-for="YoutubeUrl" class="input" maxlength="300" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." />
+    <span asp-validation-for="YoutubeUrl" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label asp-for="GithubLinks"></label>
+    <textarea asp-for="GithubLinks" class="input" rows="3" placeholder="https://github.com/your-name/your-repo"></textarea>
+    <span asp-validation-for="GithubLinks" class="field-error"></span>
+</div>
+
+<div class="field">
+    <label for="Files">Images, videos, PDF and DOCX files</label>
+    <partial name="_Dropzone" />
+    <span asp-validation-for="Files" class="field-error"></span>
+</div>
+
+<div class="field field-check">
+    <label class="check"><input asp-for="Featured" type="checkbox" /> <span>Featured (pin to the top)</span></label>
+</div>

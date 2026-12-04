@@ -1,0 +1,51 @@
+@model ProjectsIndexViewModel
+@{
+    ViewData["Title"] = "Projects";
+    ViewData["Description"] = "Search all projects and filter them by course.";
+    var isEditor = User.Identity?.IsAuthenticated == true;
+    var empty = new EmptyStateModel(
+        string.IsNullOrEmpty(Model.Query) && Model.CourseId == null ? "No projects yet" : "No matching projects",
+        string.IsNullOrEmpty(Model.Query) && Model.CourseId == null ? "Projects will appear here once they are added." : "Try a different search word or choose another course.",
+        isEditor ? Url.Action("Create", "Projects") : null, isEditor ? "Add a project" : null);
+}
+<div class="page-head">
+    <div>
+        <h1>Projects</h1>
+        <p class="muted">@Model.Projects.Count @(Model.Projects.Count == 1 ? "project" : "projects") found</p>
+    </div>
+    @if (isEditor)
+    {
+        <a class="btn" asp-action="Create">Add project</a>
+    }
+</div>
+
+<form class="search-bar" asp-action="Index" method="get" role="search">
+    <input class="input" type="search" name="q" value="@Model.Query" maxlength="100" placeholder="Search projects, courses or tags..." aria-label="Search projects" />
+    @if (Model.CourseId != null)
+    {
+        <input type="hidden" name="course" value="@Model.CourseId" />
+    }
+    <button class="btn" type="submit">Search</button>
+</form>
+
+<div class="chips" role="group" aria-label="Filter by course">
+    <a class="chip @(Model.CourseId == null ? "active" : "")" asp-action="Index" asp-route-q="@Model.Query">All courses</a>
+    @foreach (var c in Model.Courses)
+    {
+        <a class="chip @(Model.CourseId == c.CourseId ? "active" : "")" asp-action="Index" asp-route-q="@Model.Query" asp-route-course="@c.CourseId">@c.CourseCode</a>
+    }
+</div>
+
+@if (Model.Projects.Count == 0)
+{
+    <partial name="_Empty" model="empty" />
+}
+else
+{
+    <div class="grid grid-folders">
+        @foreach (var project in Model.Projects)
+        {
+            <partial name="_FolderCard" model="project" />
+        }
+    </div>
+}

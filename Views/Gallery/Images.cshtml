@@ -1,0 +1,36 @@
+@model ImagesViewModel
+@inject StorageService Storage
+@{
+    ViewData["Title"] = "Images";
+    ViewData["Description"] = "A gallery of images from all projects.";
+    var empty = new EmptyStateModel("No images yet", "Pictures attached to projects will appear in this gallery.");
+}
+<div class="page-head">
+    <div>
+        <h1>Images</h1>
+        <p class="muted">@Model.Images.Count @(Model.Images.Count == 1 ? "image" : "images") &middot; click one to enlarge</p>
+    </div>
+</div>
+<div class="chips" role="group" aria-label="Filter by course">
+    <a class="chip @(Model.CourseId == null ? "active" : "")" asp-action="Images">All courses</a>
+    @foreach (var c in Model.Courses)
+    {
+        <a class="chip @(Model.CourseId == c.CourseId ? "active" : "")" asp-action="Images" asp-route-course="@c.CourseId">@c.CourseCode</a>
+    }
+</div>
+@if (Model.Images.Count == 0)
+{
+    <partial name="_Empty" model="empty" />
+}
+else
+{
+    <div class="grid grid-gallery">
+        @foreach (var img in Model.Images)
+        {
+            <a class="media thumb" href="@Storage.PublicUrl(img.ImagePath)" data-lightbox="gallery" data-caption="@img.CourseCode - @img.ProjectTitle">
+                <img src="@Storage.PublicUrl(img.ImagePath)" alt="@img.ProjectTitle" loading="lazy" />
+                <span class="thumb-caption">@img.ProjectTitle</span>
+            </a>
+        }
+    </div>
+}

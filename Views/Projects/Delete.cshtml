@@ -1,0 +1,13 @@
+@model Project
+@{ ViewData["Title"] = "Delete project"; }
+<div class="form-card">
+    <h1>Delete project?</h1>
+    <p>You are about to delete <strong>@Model.Title</strong> (@Model.CourseCode).</p>
+    <p class="alert alert-error">Its @Model.FileCount attached file(s) are deleted too. This cannot be undone.</p>
+    <form asp-action="Delete" asp-route-id="@Model.ProjectId" method="post">
+        <div class="form-actions">
+            <button class="btn btn-danger" type="submit">Yes, delete it</button>
+            <a class="btn btn-ghost" asp-action="Details" asp-route-id="@Model.ProjectId">Cancel</a>
+        </div>
+    </form>
+</div>

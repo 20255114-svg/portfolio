@@ -1,0 +1,14 @@
+@model Course
+@{ var isEditor = User.Identity?.IsAuthenticated == true; }
+<article class="card course-card">
+    <span class="chip chip-static">@Model.CourseCode</span>
+    <h3><a class="stretched" asp-controller="Courses" asp-action="Details" asp-route-id="@Model.CourseId">@Model.CourseName</a></h3>
+    <p class="muted">@Model.ProjectCount @(Model.ProjectCount == 1 ? "project" : "projects")</p>
+    @if (isEditor)
+    {
+        <div class="card-actions">
+            <a class="btn btn-sm btn-ghost" asp-controller="Courses" asp-action="Edit" asp-route-id="@Model.CourseId">Edit</a>
+            <a class="btn btn-sm btn-danger-ghost" asp-controller="Courses" asp-action="Delete" asp-route-id="@Model.CourseId">Delete</a>
+        </div>
+    }
+</article>

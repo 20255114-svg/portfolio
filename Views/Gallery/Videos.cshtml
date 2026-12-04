@@ -1,0 +1,41 @@
+@model VideosViewModel
+@inject StorageService Storage
+@{
+    ViewData["Title"] = "Videos";
+    ViewData["Description"] = "Demo videos from all projects.";
+    var empty = new EmptyStateModel("No videos yet", "YouTube links and uploaded videos from projects will appear here.");
+}
+<div class="page-head">
+    <div>
+        <h1>Videos</h1>
+        <p class="muted">Demos and walkthroughs from my projects.</p>
+    </div>
+</div>
+@if (Model.YouTube.Count == 0 && Model.Files.Count == 0)
+{
+    <partial name="_Empty" model="empty" />
+}
+else
+{
+    <div class="grid grid-videos">
+        @foreach (var p in Model.YouTube)
+        {
+            var id = MediaHelper.YouTubeId(p.YoutubeUrl);
+            if (id == null) { continue; }
+            <figure class="video-card">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/@id" title="@p.Title" loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <figcaption><a asp-controller="Projects" asp-action="Details" asp-route-id="@p.ProjectId">@p.CourseCode - @p.Title</a></figcaption>
+            </figure>
+        }
+        @foreach (var f in Model.Files)
+        {
+            <figure class="video-card">
+                <video controls preload="metadata" src="@Storage.PublicUrl(f.ImagePath)"></video>
+                <figcaption><a asp-controller="Projects" asp-action="Details" asp-route-id="@f.ProjectId">@f.CourseCode - @f.ProjectTitle</a></figcaption>
+            </figure>
+        }
+    </div>
+}

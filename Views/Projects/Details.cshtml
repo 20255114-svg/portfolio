@@ -1,0 +1,128 @@
+@model ProjectDetailsViewModel
+@inject StorageService Storage
+@{
+    var p = Model.Project;
+    var isEditor = User.Identity?.IsAuthenticated == true;
+    var images = Model.Files.Where(f => f.Kind == "image").ToList();
+    var videos = Model.Files.Where(f => f.Kind == "video").ToList();
+    var docs = Model.Files.Where(f => f.Kind is "pdf" or "doc" or "text" or "file").ToList();
+    var links = Model.Files.Where(f => f.Kind is "github" or "link").ToList();
+    var ytId = MediaHelper.YouTubeId(p.YoutubeUrl);
+    ViewData["Title"] = p.Title;
+    ViewData["Description"] = string.IsNullOrWhiteSpace(p.Description) ? $"{p.Title} - a {p.CourseCode} project." : p.Excerpt(155);
+    if (images.Count > 0) { ViewData["Image"] = Storage.PublicUrl(images[0].ImagePath); }
+    var nothing = new EmptyStateModel("Nothing attached yet", "This folder has no images, videos or files yet.",
+        isEditor ? Url.Action("Edit", "Projects", new { id = p.ProjectId }) : null, isEditor ? "Add files" : null);
+}
+<nav class="crumbs" aria-label="Breadcrumb">
+    <a asp-controller="Home" asp-action="Index">Home</a> /
+    <a asp-controller="Courses" asp-action="Details" asp-route-id="@p.CourseId">@p.CourseCode</a> /
+    <span>@p.Title</span>
+</nav>
+
+<div class="page-head">
+    <div>
+        <span class="chip chip-static">@p.CourseCode</span>
+        @if (p.Featured) { <span class="chip chip-static chip-pin">&#9733; Featured</span> }
+        <h1>@p.Title</h1>
+        <p class="muted">@p.CourseName &middot; Last updated @MediaHelper.TimeAgo(p.UpdatedAt) (@p.UpdatedAt.ToLocalTime().ToString("d MMM yyyy"))</p>
+        @if (p.Tags.Any())
+        {
+            <div class="tags">
+                @foreach (var tag in p.Tags) { <a class="tag" asp-controller="Projects" asp-action="Index" asp-route-q="@("#" + tag)">#@tag</a> }
+            </div>
+        }
+    </div>
+    @if (isEditor)
+    {
+        <div class="head-actions">
+            <a class="btn" asp-action="Edit" asp-route-id="@p.ProjectId">Edit</a>
+            <a class="btn btn-danger-ghost" asp-action="Delete" asp-route-id="@p.ProjectId">Delete</a>
+        </div>
+    }
+</div>
+
+@if (!string.IsNullOrWhiteSpace(p.Description))
+{
+    <section class="section"><p class="prose">@p.Description</p></section>
+}
+
+@if (ytId != null)
+{
+    <section class="section">
+        <h2>Video</h2>
+        <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/gQivup8EwIo"
+                    title="Project Demo"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+            </iframe>
+        </div>
+    </section>
+}
+
+@if (images.Count > 0)
+{
+    <section class="section">
+        <h2>Images</h2>
+        <div class="grid grid-gallery">
+            @foreach (var img in images)
+            {
+                <a class="media thumb" href="@Storage.PublicUrl(img.ImagePath)" data-lightbox="project" data-caption="@img.DisplayName">
+                    <img src="@Storage.PublicUrl(img.ImagePath)" alt="@img.DisplayName" loading="lazy" />
+                </a>
+            }
+        </div>
+    </section>
+}
+
+@if (videos.Count > 0)
+{
+    <section class="section">
+        <h2>Uploaded videos</h2>
+        <div class="grid grid-videos">
+            @foreach (var v in videos)
+            {
+                <figure class="video-card">
+                    <video controls preload="metadata" src="@Storage.PublicUrl(v.ImagePath)"></video>
+                    <figcaption class="muted">@v.DisplayName</figcaption>
+                </figure>
+            }
+        </div>
+    </section>
+}
+
+@if (docs.Count > 0 || links.Count > 0)
+{
+    <section class="section">
+        <h2>Files and links</h2>
+        <ul class="files">
+            @foreach (var f in docs)
+            {
+                <li class="file">
+                    <span class="ft ft-@f.Kind">@MediaHelper.Badge(f.Kind)</span>
+                    <div class="file-info"><strong>@f.DisplayName</strong><small class="muted">@MediaHelper.KindLabel(f.Kind)</small></div>
+                    @if (f.Kind == "pdf")
+                    {
+                        <a class="btn btn-sm btn-ghost" href="@Storage.PublicUrl(f.ImagePath)" target="_blank" rel="noopener">Open</a>
+                    }
+                    <a class="btn btn-sm" href="@Storage.DownloadUrl(f.ImagePath)" download>Download</a>
+                </li>
+            }
+            @foreach (var l in links)
+            {
+                <li class="file">
+                    <span class="ft ft-@l.Kind">@MediaHelper.Badge(l.Kind)</span>
+                    <div class="file-info"><strong>@l.DisplayName</strong><small class="muted">@MediaHelper.KindLabel(l.Kind)</small></div>
+                    <a class="btn btn-sm" href="@l.ImagePath" target="_blank" rel="noopener">Open on GitHub</a>
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+@if (ytId == null && Model.Files.Count == 0 && string.IsNullOrWhiteSpace(p.Description))
+{
+    <partial name="_Empty" model="nothing" />
+}

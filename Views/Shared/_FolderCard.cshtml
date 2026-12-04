@@ -1,0 +1,40 @@
+@model Project
+@inject StorageService Storage
+@{ var isEditor = User.Identity?.IsAuthenticated == true; }
+<article class="folder" data-id="@Model.ProjectId" data-featured="@(Model.Featured ? "1" : "0")">
+    <div class="folder-tab"><span>@Model.CourseCode</span>@if (Model.Featured){<span class="pin" title="Featured">&#9733;</span>}</div>
+    <div class="folder-body">
+        <div class="media folder-cover">
+            @if (!string.IsNullOrEmpty(Model.CoverPath))
+            {
+                <img src="@Storage.PublicUrl(Model.CoverPath)" alt="" loading="lazy" draggable="false" />
+            }
+            else
+            {
+                <div class="cover-empty" aria-hidden="true">&#128193;</div>
+            }
+        </div>
+        <h3><a class="stretched" asp-controller="Projects" asp-action="Details" asp-route-id="@Model.ProjectId">@Model.Title</a></h3>
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <p class="muted clamp">@Model.Excerpt(120)</p>
+        }
+        @if (Model.Tags.Any())
+        {
+            <div class="tags">
+                @foreach (var tag in Model.Tags)
+                {
+                    <span class="tag">#@tag</span>
+                }
+            </div>
+        }
+        <p class="meta">Updated @MediaHelper.TimeAgo(Model.UpdatedAt) &middot; @Model.FileCount @(Model.FileCount == 1 ? "file" : "files")</p>
+        @if (isEditor)
+        {
+            <div class="card-actions">
+                <a class="btn btn-sm btn-ghost" asp-controller="Projects" asp-action="Edit" asp-route-id="@Model.ProjectId">Edit</a>
+                <a class="btn btn-sm btn-danger-ghost" asp-controller="Projects" asp-action="Delete" asp-route-id="@Model.ProjectId">Delete</a>
+            </div>
+        }
+    </div>
+</article>

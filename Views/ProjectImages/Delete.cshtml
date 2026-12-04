@@ -1,0 +1,18 @@
+@model ProjectImage
+@inject StorageService Storage
+@{ ViewData["Title"] = "Delete file"; }
+<div class="form-card">
+    <h1>Delete this file?</h1>
+    @if (Model.Kind == "image")
+    {
+        <div class="media delete-preview"><img src="@Storage.PublicUrl(Model.ImagePath)" alt="" /></div>
+    }
+    <p><strong>@Model.DisplayName</strong> from <em>@Model.CourseCode - @Model.ProjectTitle</em>.</p>
+    <p class="alert alert-error">The file is also removed from Supabase Storage. This cannot be undone.</p>
+    <form asp-action="Delete" asp-route-id="@Model.ProjectImageId" method="post">
+        <div class="form-actions">
+            <button class="btn btn-danger" type="submit">Yes, delete it</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

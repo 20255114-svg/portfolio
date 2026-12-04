@@ -1,0 +1,32 @@
+@model ProjectForm
+@inject StorageService Storage
+@{ ViewData["Title"] = "Edit project"; }
+<div class="form-card form-wide">
+    <h1>Edit project</h1>
+    <form asp-action="Edit" asp-route-id="@Model.ProjectId" method="post" enctype="multipart/form-data" data-upload>
+        <input type="hidden" asp-for="ProjectId" />
+        <partial name="_Fields" model="Model" />
+
+        @if (Model.ExistingFiles.Count > 0)
+        {
+            <div class="field">
+                <label>Current files (tick to remove)</label>
+                <ul class="files">
+                    @foreach (var f in Model.ExistingFiles)
+                    {
+                        <li class="file">
+                            <span class="ft ft-@f.Kind">@MediaHelper.Badge(f.Kind)</span>
+                            <div class="file-info"><strong>@f.DisplayName</strong><small class="muted">@MediaHelper.KindLabel(f.Kind)</small></div>
+                            <label class="check"><input type="checkbox" name="RemoveImageIds" value="@f.ProjectImageId" /> <span>Remove</span></label>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <div class="form-actions">
+            <button class="btn" type="submit">Save changes</button>
+            <a class="btn btn-ghost" asp-action="Details" asp-route-id="@Model.ProjectId">Cancel</a>
+        </div>
+    </form>
+</div>

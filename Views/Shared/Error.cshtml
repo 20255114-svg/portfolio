@@ -1,0 +1,12 @@
+@model ErrorViewModel
+@{ ViewData["Title"] = Model.Code == 404 ? "Page not found" : "Something went wrong"; }
+<div class="empty">
+    <div class="empty-icon" aria-hidden="true">&#128679;</div>
+    <h1>@(Model.Code == 404 ? "Page not found" : "Something went wrong")</h1>
+    <p class="muted">@(Model.Friendly ?? "Please try again in a moment.")</p>
+    @if (!string.IsNullOrEmpty(Model.Detail))
+    {
+        <pre class="code-box">@Model.Detail</pre>
+    }
+    <a class="btn" asp-controller="Home" asp-action="Index">Back to home</a>
+</div>

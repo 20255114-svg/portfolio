@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" width="1240" height="720" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1240" height="720" fill="#ffffff"/>
+  <text x="620" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#111111">Entity Relationship Diagram (Chen notation) - Portfolio Database</text>
+  <text x="620" y="56" text-anchor="middle" font-size="13" fill="#444444">Form SIT-FO-007</text>
+
+  <!-- connector lines: attributes and relationships (drawn first, shapes cover their ends) -->
+  <g stroke="#222222" stroke-width="1.6" fill="none">
+    <!-- COURSE attributes -->
+    <line x1="75" y1="220" x2="155" y2="380"/>
+    <line x1="235" y1="220" x2="155" y2="380"/>
+    <line x1="155" y1="545" x2="155" y2="380"/>
+    <!-- PROJECT attributes (top row) -->
+    <line x1="395" y1="130" x2="620" y2="380"/>
+    <line x1="545" y1="130" x2="620" y2="380"/>
+    <line x1="695" y1="130" x2="620" y2="380"/>
+    <line x1="845" y1="130" x2="620" y2="380"/>
+    <!-- PROJECT attributes (bottom row) -->
+    <line x1="395" y1="630" x2="620" y2="380"/>
+    <line x1="545" y1="630" x2="620" y2="380"/>
+    <line x1="695" y1="630" x2="620" y2="380"/>
+    <line x1="845" y1="630" x2="620" y2="380"/>
+    <!-- PROJECT_IMAGE attributes -->
+    <line x1="1000" y1="220" x2="1085" y2="380"/>
+    <line x1="1150" y1="220" x2="1085" y2="380"/>
+    <line x1="1085" y1="545" x2="1085" y2="380"/>
+    <!-- relationship lines -->
+    <line x1="240" y1="380" x2="317" y2="380"/>
+    <line x1="457" y1="380" x2="535" y2="380"/>
+    <line x1="705" y1="380" x2="782" y2="380"/>
+    <line x1="922" y1="380" x2="1000" y2="380"/>
+  </g>
+
+  <!-- entities (rectangles) -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="2.2">
+    <rect x="70" y="348" width="170" height="64"/>
+    <rect x="535" y="348" width="170" height="64"/>
+    <rect x="1000" y="348" width="170" height="64"/>
+  </g>
+  <g font-size="17" font-weight="700" text-anchor="middle" fill="#111111">
+    <text x="155" y="386">COURSE</text>
+    <text x="620" y="386">PROJECT</text>
+    <text x="1085" y="386">PROJECT_IMAGE</text>
+  </g>
+
+  <!-- relationships (diamonds) -->
+  <g fill="#ffffff" stroke="#111111" stroke-width="2">
+    <polygon points="317,380 387,340 457,380 387,420"/>
+    <polygon points="782,380 852,340 922,380 852,420"/>
+  </g>
+  <g font-size="15" font-style="italic" text-anchor="middle" fill="#111111">
+    <text x="387" y="385">contains</text>
+    <text x="852" y="385">has</text>
+  </g>
+
+  <!-- cardinality marks (crow's foot notation) -->
+  <g stroke="#111111" stroke-width="2" fill="none">
+    <!-- COURSE end of "contains": one and only one (double bar) -->
+    <path d="M262 366V394 M272 366V394"/>
+    <!-- PROJECT end of "contains": one or many (crow's foot + bar) -->
+    <path d="M488 366V394 M502 380L535 360 M502 380L535 400"/>
+    <!-- PROJECT end of "has": one and only one (double bar) -->
+    <path d="M727 366V394 M737 366V394"/>
+    <!-- PROJECT_IMAGE end of "has": zero, one or many (crow's foot + circle) -->
+    <path d="M965 380L1000 360 M965 380L1000 400"/>
+    <circle cx="949" cy="380" r="7" fill="#ffffff"/>
+  </g>
+  <g font-size="12" fill="#111111" text-anchor="middle">
+    <text x="267" y="356">1</text>
+    <text x="500" y="356">1..N</text>
+    <text x="732" y="356">1</text>
+    <text x="957" y="356">0..N</text>
+  </g>
+
+  <!-- attributes (ovals): primary key underlined, foreign keys marked (FK) -->
+  <g fill="#ffffff" stroke="#222222" stroke-width="1.5">
+    <ellipse cx="75" cy="220" rx="72" ry="23"/>
+    <ellipse cx="235" cy="220" rx="72" ry="23"/>
+    <ellipse cx="155" cy="545" rx="72" ry="23"/>
+
+    <ellipse cx="395" cy="130" rx="72" ry="23"/>
+    <ellipse cx="545" cy="130" rx="72" ry="23"/>
+    <ellipse cx="695" cy="130" rx="72" ry="23"/>
+    <ellipse cx="845" cy="130" rx="72" ry="23"/>
+    <ellipse cx="395" cy="630" rx="72" ry="23"/>
+    <ellipse cx="545" cy="630" rx="72" ry="23"/>
+    <ellipse cx="695" cy="630" rx="72" ry="23"/>
+    <ellipse cx="845" cy="630" rx="72" ry="23"/>
+
+    <ellipse cx="1000" cy="220" rx="72" ry="23"/>
+    <ellipse cx="1150" cy="220" rx="72" ry="23"/>
+    <ellipse cx="1085" cy="545" rx="72" ry="23"/>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#111111">
+    <!-- COURSE -->
+    <text x="75" y="225" text-decoration="underline">course_id</text>
+    <text x="235" y="225">course_code</text>
+    <text x="155" y="550">course_name</text>
+    <!-- PROJECT -->
+    <text x="395" y="135" text-decoration="underline">project_id</text>
+    <text x="545" y="135" font-style="italic">course_id (FK)</text>
+    <text x="695" y="135">title</text>
+    <text x="845" y="135">description</text>
+    <text x="395" y="635">youtube_url</text>
+    <text x="545" y="635">featured</text>
+    <text x="695" y="635">created_at</text>
+    <text x="845" y="635">updated_at</text>
+    <!-- PROJECT_IMAGE -->
+    <text x="1000" y="225" text-decoration="underline">project_image_id</text>
+    <text x="1150" y="225" font-style="italic">project_id (FK)</text>
+    <text x="1085" y="550">image_path</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12" fill="#333333">
+    <text x="30" y="690">Legend:  underlined = primary key (PK)   |   (FK) = foreign key   |   double bar = one and only one   |   crow's foot + bar = one or many   |   crow's foot + circle = zero, one or many</text>
+    <text x="30" y="708">Also: course_code is unique and must match ^[A-Za-z]+[0-9]+$ ;  project_image is unique on (project_id, image_path) ;  both foreign keys use ON DELETE CASCADE.</text>
+  </g>
+</svg>

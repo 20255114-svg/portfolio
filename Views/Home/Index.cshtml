@@ -1,0 +1,76 @@
+@model HomeViewModel
+@inject Microsoft.Extensions.Options.IOptions<ProfileOptions> Profile
+@{
+    var p = Profile.Value;
+    var isEditor = User.Identity?.IsAuthenticated == true;
+    var initials = string.Concat((p.Name ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(s => char.ToUpperInvariant(s[0])));
+    ViewData["Description"] = p.Tagline;
+    var emptyCourses = new EmptyStateModel("No courses yet", "Courses will show up here as soon as they are added.",
+        isEditor ? Url.Action("Create", "Courses") : null, isEditor ? "Add the first course" : null);
+}
+
+<section class="hero" id="about">
+    <div class="hero-avatar" aria-hidden="true">@initials</div>
+    <div class="hero-text">
+        <p class="eyebrow">Portfolio</p>
+        <h1>@p.Name</h1>
+        <p class="lead">@p.Tagline</p>
+        @if (!string.IsNullOrWhiteSpace(p.Bio))
+        {
+            <p class="bio">@p.Bio</p>
+        }
+        <div class="hero-actions">
+            @if (Model.HasCv)
+            {
+                <a class="btn" href="@Url.Content("~/cv/" + Model.CvFile)" download>Download CV</a>
+            }
+            <a class="btn btn-ghost" asp-controller="Projects" asp-action="Index">Browse all projects</a>
+        </div>
+        <ul class="socials">
+            @if (!string.IsNullOrWhiteSpace(p.GitHub)) { <li><a href="@p.GitHub" target="_blank" rel="noopener">GitHub</a></li> }
+            @if (!string.IsNullOrWhiteSpace(p.LinkedIn)) { <li><a href="@p.LinkedIn" target="_blank" rel="noopener">LinkedIn</a></li> }
+            @if (!string.IsNullOrWhiteSpace(p.Email)) { <li><a href="mailto:@p.Email">Email</a></li> }
+        </ul>
+    </div>
+</section>
+
+<form class="search-bar" asp-controller="Projects" asp-action="Index" method="get" role="search">
+    <input class="input" type="search" name="q" maxlength="100" placeholder="Search projects, courses or tags..." aria-label="Search projects" />
+    <button class="btn" type="submit">Search</button>
+</form>
+
+@if (Model.Featured.Count > 0)
+{
+    <section class="section">
+        <div class="section-head"><h2>Featured projects</h2></div>
+        <div class="grid grid-folders">
+            @foreach (var project in Model.Featured)
+            {
+                <partial name="_FolderCard" model="project" />
+            }
+        </div>
+    </section>
+}
+
+<section class="section">
+    <div class="section-head">
+        <h2>Courses</h2>
+        @if (isEditor)
+        {
+            <a class="btn btn-sm" asp-controller="Courses" asp-action="Create">Add course</a>
+        }
+    </div>
+    @if (Model.Courses.Count == 0)
+    {
+        <partial name="_Empty" model="emptyCourses" />
+    }
+    else
+    {
+        <div class="grid grid-courses">
+            @foreach (var course in Model.Courses)
+            {
+                <partial name="_CourseCard" model="course" />
+            }
+        </div>
+    }
+</section>

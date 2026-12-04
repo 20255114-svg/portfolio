@@ -1,0 +1,7 @@
+BUSINESS RULES - Form SIT-FO-007
+Portfolio database (COURSE, PROJECT, PROJECT_IMAGE)
+
+A COURSE may contain one or many PROJECTs.
+A PROJECT must belong to one and only one COURSE.
+A PROJECT may have zero, one, or many PROJECT_IMAGEs.
+A PROJECT_IMAGE must belong to one and only one PROJECT.

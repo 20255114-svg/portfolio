@@ -1,0 +1,26 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Editor login"; }
+<div class="form-card form-narrow">
+    <h1>Editor login</h1>
+    <p class="muted">Only the site editor can add, edit or delete content. Visitors can browse without signing in.</p>
+    <form asp-action="Login" method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="All" class="alert alert-error"></div>
+        <div class="field">
+            <label asp-for="Username"></label>
+            <input asp-for="Username" class="input" autocomplete="username" maxlength="50" required autofocus />
+            <span asp-validation-for="Username" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="input" autocomplete="current-password" maxlength="100" required />
+            <span asp-validation-for="Password" class="field-error"></span>
+        </div>
+        <div class="field field-check">
+            <label class="check"><input asp-for="RememberMe" type="checkbox" /> <span>Keep me signed in</span></label>
+        </div>
+        <div class="form-actions">
+            <button class="btn" type="submit">Sign in</button>
+        </div>
+    </form>
+</div>

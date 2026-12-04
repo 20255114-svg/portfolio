@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+# appsettings.json holds your Supabase keys - never commit it
+appsettings.json
+appsettings.Development.json

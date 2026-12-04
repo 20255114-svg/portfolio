@@ -1,0 +1,29 @@
+@model ProjectImageForm
+@{ ViewData["Title"] = "Add file"; }
+<div class="form-card form-wide">
+    <h1>Add file to a project</h1>
+    <form asp-action="Create" method="post" enctype="multipart/form-data" data-upload>
+        <div asp-validation-summary="All" class="alert alert-error"></div>
+        <div class="field">
+            <label asp-for="ProjectId"></label>
+            <select asp-for="ProjectId" asp-items="@((IEnumerable<SelectListItem>)ViewBag.Projects)" class="input" required>
+                <option value="0">Choose a project...</option>
+            </select>
+            <span asp-validation-for="ProjectId" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label for="Files">Files from your computer</label>
+            <partial name="_Dropzone" />
+            <span asp-validation-for="Files" class="field-error"></span>
+        </div>
+        <div class="field">
+            <label asp-for="GithubLink"></label>
+            <input asp-for="GithubLink" class="input" maxlength="300" inputmode="url" placeholder="https://github.com/your-name/your-repo" />
+            <span asp-validation-for="GithubLink" class="field-error"></span>
+        </div>
+        <div class="form-actions">
+            <button class="btn" type="submit">Save</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

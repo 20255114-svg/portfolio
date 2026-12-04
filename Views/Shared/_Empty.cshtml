@@ -1,0 +1,10 @@
+@model EmptyStateModel
+<div class="empty">
+    <div class="empty-icon" aria-hidden="true">&#128193;</div>
+    <h3>@Model.Title</h3>
+    <p class="muted">@Model.Text</p>
+    @if (!string.IsNullOrEmpty(Model.Url) && !string.IsNullOrEmpty(Model.Cta))
+    {
+        <a class="btn" href="@Model.Url">@Model.Cta</a>
+    }
+</div>

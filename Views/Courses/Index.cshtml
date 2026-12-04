@@ -1,0 +1,31 @@
+@model List<Course>
+@{
+    ViewData["Title"] = "Courses";
+    ViewData["Description"] = "All courses with their project folders.";
+    var isEditor = User.Identity?.IsAuthenticated == true;
+    var empty = new EmptyStateModel("No courses yet", "Courses will show up here as soon as they are added.",
+        isEditor ? Url.Action("Create", "Courses") : null, isEditor ? "Add the first course" : null);
+}
+<div class="page-head">
+    <div>
+        <h1>Courses</h1>
+        <p class="muted">Pick a course to open its project folders.</p>
+    </div>
+    @if (isEditor)
+    {
+        <a class="btn" asp-action="Create">Add course</a>
+    }
+</div>
+@if (Model.Count == 0)
+{
+    <partial name="_Empty" model="empty" />
+}
+else
+{
+    <div class="grid grid-courses">
+        @foreach (var course in Model)
+        {
+            <partial name="_CourseCard" model="course" />
+        }
+    </div>
+}

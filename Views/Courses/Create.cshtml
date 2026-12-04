@@ -1,0 +1,12 @@
+@model Course
+@{ ViewData["Title"] = "Add course"; }
+<div class="form-card">
+    <h1>Add course</h1>
+    <form asp-action="Create" method="post">
+        <partial name="_Fields" model="Model" />
+        <div class="form-actions">
+            <button class="btn" type="submit">Save course</button>
+            <a class="btn btn-ghost" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</div>

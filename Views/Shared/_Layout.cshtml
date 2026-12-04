@@ -1,0 +1,106 @@
+@using Microsoft.Extensions.Options
+@inject IOptions<ProfileOptions> Profile
+@{
+    var prof = Profile.Value;
+    var pageTitle = ViewData["Title"] as string;
+    var fullTitle = string.IsNullOrWhiteSpace(pageTitle) ? $"{prof.Name} | Portfolio" : $"{pageTitle} | {prof.Name}";
+    var description = ViewData["Description"] as string ?? prof.Tagline;
+    var baseUrl = $"{Context.Request.Scheme}://{Context.Request.Host}";
+    var shareImage = ViewData["Image"] as string ?? (baseUrl + "/img/share.svg");
+    var canonical = baseUrl + Context.Request.Path;
+    var isEditor = User.Identity?.IsAuthenticated == true;
+    var path = Context.Request.Path.Value ?? "/";
+    string Active(string prefix) => path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@fullTitle</title>
+    <meta name="description" content="@description" />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="canonical" href="@canonical" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="@prof.Name" />
+    <meta property="og:title" content="@fullTitle" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@canonical" />
+    <meta property="og:image" content="@shareImage" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@fullTitle" />
+    <meta name="twitter:description" content="@description" />
+    <meta name="twitter:image" content="@shareImage" />
+    <link rel="icon" href="~/img/favicon.svg" type="image/svg+xml" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (!t) { t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+        })();
+    </script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">&#9670;</span> @prof.Name</a>
+            <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>&#9776;</button>
+            <nav class="site-nav" data-nav>
+                <a class="@Active("/Courses")" asp-controller="Courses" asp-action="Index">Courses</a>
+                <a class="@Active("/Projects")" asp-controller="Projects" asp-action="Index">Projects</a>
+                <a class="@Active("/Gallery/Images")" asp-controller="Gallery" asp-action="Images">Images</a>
+                <a class="@Active("/Gallery/Videos")" asp-controller="Gallery" asp-action="Videos">Videos</a>
+                <a href="/#about">About</a>
+                @if (isEditor)
+                {
+                    <a class="@Active("/ProjectImages")" asp-controller="ProjectImages" asp-action="Index">Manage files</a>
+                }
+            </nav>
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle light and dark mode" title="Light / dark">
+                    <span class="icon-sun">&#9728;</span><span class="icon-moon">&#9790;</span>
+                </button>
+                @if (isEditor)
+                {
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="inline">
+                        <button class="btn btn-ghost btn-sm" type="submit">Log out</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="btn btn-ghost btn-sm" asp-controller="Account" asp-action="Login">Editor login</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container page">
+        @if (TempData["Success"] is string okMessage)
+        {
+            <div class="alert alert-ok" role="status">@okMessage</div>
+        }
+        @if (TempData["Error"] is string errMessage)
+        {
+            <div class="alert alert-error" role="alert">@errMessage</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <span>&copy; @DateTime.Now.Year @prof.Name</span>
+            <span class="muted">Built with ASP.NET Core, PostgreSQL and Supabase.</span>
+        </div>
+    </footer>
+
+    @if (isEditor)
+    {
+        <div id="csrf" hidden>@Html.AntiForgeryToken()</div>
+    }
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

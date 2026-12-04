@@ -1,0 +1,14 @@
+@model Course
+<div asp-validation-summary="All" class="alert alert-error"></div>
+<div class="field">
+    <label asp-for="CourseCode"></label>
+    <input asp-for="CourseCode" class="input" maxlength="20" required autocomplete="off"
+           pattern="[A-Za-z]+[0-9]+" title="Letters followed by numbers, for example DBWEB1" placeholder="e.g. DBWEB1" />
+    <small class="hint">Letters followed by numbers, like DBWEB1 (saved in capitals).</small>
+    <span asp-validation-for="CourseCode" class="field-error"></span>
+</div>
+<div class="field">
+    <label asp-for="CourseName"></label>
+    <input asp-for="CourseName" class="input" maxlength="150" required placeholder="e.g. Database and Web Development 1" />
+    <span asp-validation-for="CourseName" class="field-error"></span>
+</div>

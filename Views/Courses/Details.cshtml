@@ -1,0 +1,40 @@
+@model CourseDetailsViewModel
+@{
+    ViewData["Title"] = Model.Course.CourseCode + " " + Model.Course.CourseName;
+    ViewData["Description"] = $"Projects for {Model.Course.CourseCode} - {Model.Course.CourseName}.";
+    var isEditor = User.Identity?.IsAuthenticated == true;
+    var empty = new EmptyStateModel("This folder is empty", "No projects have been added to this course yet.",
+        isEditor ? Url.Action("Create", "Projects", new { courseId = Model.Course.CourseId }) : null, isEditor ? "Add a project" : null);
+}
+<nav class="crumbs" aria-label="Breadcrumb">
+    <a asp-controller="Home" asp-action="Index">Home</a> / <a asp-action="Index">Courses</a> / <span>@Model.Course.CourseCode</span>
+</nav>
+<div class="page-head">
+    <div>
+        <span class="chip chip-static">@Model.Course.CourseCode</span>
+        <h1>@Model.Course.CourseName</h1>
+        <p class="muted">@Model.Projects.Count @(Model.Projects.Count == 1 ? "project" : "projects")@(isEditor && Model.Projects.Count > 1 ? " - drag folders to reorder them" : "")</p>
+    </div>
+    @if (isEditor)
+    {
+        <div class="head-actions">
+            <a class="btn" asp-controller="Projects" asp-action="Create" asp-route-courseId="@Model.Course.CourseId">Add project</a>
+            <a class="btn btn-ghost" asp-action="Edit" asp-route-id="@Model.Course.CourseId">Edit course</a>
+            <a class="btn btn-danger-ghost" asp-action="Delete" asp-route-id="@Model.Course.CourseId">Delete</a>
+        </div>
+    }
+</div>
+@if (Model.Projects.Count == 0)
+{
+    <partial name="_Empty" model="empty" />
+}
+else
+{
+    <div class="grid grid-folders" data-reorder="@(isEditor ? "true" : "false")"
+         data-course="@Model.Course.CourseId" data-reorder-url="@Url.Action("Reorder", "Projects")">
+        @foreach (var project in Model.Projects)
+        {
+            <partial name="_FolderCard" model="project" />
+        }
+    </div>
+}
