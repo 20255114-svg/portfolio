@@ -36,6 +36,16 @@ p { margin: 0 0 .8em; }
 .brand { font-weight: 700; font-size: 1.1rem; color: var(--text); display: inline-flex; gap: .4rem; align-items: center; }
 .brand:hover { text-decoration: none; }
 .brand-mark { color: var(--primary); }
+.brand-logo {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    transition: transform .3s ease;
+}
+
+.brand:hover .brand-logo {
+    transform: rotate(-8deg) scale(1.08);
+}
 .site-nav { display: flex; gap: .25rem; margin-left: 1rem; flex: 1; }
 .site-nav a { color: var(--muted); padding: .45rem .75rem; border-radius: 999px; font-weight: 500; }
 .site-nav a:hover, .site-nav a.active { color: var(--text); background: var(--surface-2); text-decoration: none; }
